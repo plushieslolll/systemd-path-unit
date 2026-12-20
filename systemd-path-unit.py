@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Convert absolute Linux mount paths to escaped systemd mount unit names"""
 import sys
+
+if sys.argv[1:] in (["-h"], ["--help"]):
+    print("Usage: python3 systemd-path-unit.py /PATH [/PATH ...]")
+    print(__doc__)
+    print('Preview the unit name for an absolute path. Slashes become hyphens and literal hyphens are escaped. Does not resolve symlinks or install units.')
+    print('Example: python3 systemd-path-unit.py /mnt/backup-disk')
+    sys.exit(0)
+
 for path in sys.argv[1:]:
     parts = [part for part in path.split('/') if part and part!='.']
     if not path.startswith('/') or '..' in parts:
