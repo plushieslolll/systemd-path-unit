@@ -20,6 +20,18 @@ class Cases(unittest.TestCase):
         self.check(['/' + 'a'*250], '', None)
         self.check(['/' + '-'*63], '', None)
 
+    def test_help(self):
+        for flag in ("-h", "--help"):
+            with self.subTest(flag=flag):
+                result = subprocess.run(
+                    [sys.executable, SCRIPT, flag], input="invalid input",
+                    capture_output=True, text=True, timeout=5,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(f"Usage: python3 {SCRIPT.name}", result.stdout)
+                self.assertIn("Example:", result.stdout)
+                self.assertEqual(result.stderr, "")
+
     def test_examples(self):
         self.check(['/'], '', '-.mount')
         self.check(['/a-b/c'], '', 'a\\x2db-c.mount')
