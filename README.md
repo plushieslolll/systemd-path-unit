@@ -19,3 +19,7 @@ mnt-backup\x2ddisk.mount
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
+
+## Input notes
+
+The 255-byte unit name limit includes the .mount suffix. Check after escaping because one literal hyphen becomes four ASCII characters.

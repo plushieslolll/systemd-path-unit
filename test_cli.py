@@ -15,6 +15,11 @@ class Cases(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.strip(), expected)
 
+    def test_regression(self):
+        self.check(['/' + 'a'*249], '', 'a'*249 + '.mount')
+        self.check(['/' + 'a'*250], '', None)
+        self.check(['/' + '-'*63], '', None)
+
     def test_examples(self):
         self.check(['/'], '', '-.mount')
         self.check(['/a-b/c'], '', 'a\\x2db-c.mount')

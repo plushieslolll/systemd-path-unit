@@ -15,4 +15,7 @@ for path in sys.argv[1:]:
             name += c
         else:
             name += f'\\x{b:02x}'
-    print((name or '-')+'.mount')
+    unit = (name or '-') + '.mount'
+    if len(unit) > 255:
+        sys.exit('Escaped mount unit exceeds 255 bytes')
+    print(unit)
