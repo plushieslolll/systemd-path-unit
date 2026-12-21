@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Convert absolute Linux mount paths to escaped systemd mount unit names"""
+import json
 import sys
 
+jsonl = sys.argv[1:2] == ['--jsonl']
+if jsonl:
+    del sys.argv[1]
+
 if sys.argv[1:] in (["-h"], ["--help"]):
-    print("Usage: python3 systemd-path-unit.py /PATH [/PATH ...]")
+    print("Usage: python3 systemd-path-unit.py [--jsonl] /PATH [/PATH ...]")
     print(__doc__)
+    print('Use --jsonl first for one JSON object per result.')
     print('Preview the unit name for an absolute path. Slashes become hyphens and literal hyphens are escaped. Does not resolve symlinks or install units.')
     print('Example: python3 systemd-path-unit.py /mnt/backup-disk')
     sys.exit(0)
@@ -30,4 +36,11 @@ for path in sys.argv[1:]:
     if len(unit) > 255:
         sys.exit('Escaped mount unit exceeds 255 bytes')
     units.append(unit)
-print(*units, sep="\n")
+for path, unit in zip(sys.argv[1:], units):
+    if jsonl:
+        print(json.dumps({
+            'path': path,
+            'unit': unit,
+        }, allow_nan=False))
+    else:
+        print(unit)

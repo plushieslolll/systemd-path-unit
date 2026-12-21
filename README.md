@@ -16,6 +16,20 @@ python3 systemd-path-unit.py /mnt/backup-disk
 mnt-backup\x2ddisk.mount
 ```
 
+## JSON Lines
+
+Write source paths and mount names as newline-delimited JSON for use in scripts. The default text output stays unchanged.
+
+```sh
+python3 systemd-path-unit.py --jsonl /mnt/backup-disk
+```
+
+First output record
+
+```json
+{"path": "/mnt/backup-disk", "unit": "mnt-backup\\x2ddisk.mount"}
+```
+
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
