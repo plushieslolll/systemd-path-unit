@@ -9,6 +9,9 @@ if sys.argv[1:] in (["-h"], ["--help"]):
     print('Example: python3 systemd-path-unit.py /mnt/backup-disk')
     sys.exit(0)
 
+if not sys.argv[1:]:
+    sys.exit('Provide at least one absolute path')
+units = []
 for path in sys.argv[1:]:
     parts = [part for part in path.split('/') if part and part!='.']
     if not path.startswith('/') or '..' in parts:
@@ -26,4 +29,5 @@ for path in sys.argv[1:]:
     unit = (name or '-') + '.mount'
     if len(unit) > 255:
         sys.exit('Escaped mount unit exceeds 255 bytes')
-    print(unit)
+    units.append(unit)
+print(*units, sep="\n")
