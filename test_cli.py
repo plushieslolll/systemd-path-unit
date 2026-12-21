@@ -1,3 +1,4 @@
+import json
 import pathlib
 import subprocess
 import sys
@@ -50,6 +51,18 @@ class Cases(unittest.TestCase):
         self.assertTrue(result.stderr.strip())
         self.assertEqual(result.stdout.strip(), '')
         self.check(['/ok', '/'], '', 'ok.mount\n-.mount')
+
+    def test_json_lines(self):
+        args = ['--jsonl', '/mnt/a-b', '/']
+        result = subprocess.run(
+            [sys.executable, SCRIPT, *args], input='',
+            capture_output=True, text=True, timeout=5,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = [json.loads(line) for line in result.stdout.splitlines()]
+        expected = [{'path': '/mnt/a-b', 'unit': 'mnt-a\\x2db.mount'},
+         {'path': '/', 'unit': '-.mount'}]
+        self.assertEqual(rows, expected)
 
     def test_examples(self):
         self.check(['/'], '', '-.mount')
